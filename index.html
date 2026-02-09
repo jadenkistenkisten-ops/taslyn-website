@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Taslyn Leigh Naidoo 💛</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+margin:0;
+overflow-x:hidden;
+font-family:Arial, sans-serif;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+color:white;
+text-align:center;
+}
+
+/* Floating Hearts */
+.heart{
+position:fixed;
+pointer-events:none;
+font-size:20px;
+animation:float 2s linear forwards;
+}
+@keyframes float{
+to{transform:translateY(-120px);opacity:0;}
+}
+
+/* Hero */
+.hero{padding:60px 20px;}
+.hero span{color:#ffd700;}
+#countdown{font-size:20px;color:#ffd700;margin-top:10px;}
+
+/* 3D Carousel */
+.carousel-container{
+perspective:1200px;
+height:350px;
+margin-top:40px;
+}
+.carousel{
+width:250px;
+height:250px;
+margin:auto;
+position:relative;
+transform-style:preserve-3d;
+animation:spin 30s infinite linear;
+}
+.carousel img{
+position:absolute;
+width:200px;
+height:200px;
+object-fit:cover;
+border-radius:20px;
+box-shadow:0 0 20px rgba(255,255,255,0.5);
+}
+@keyframes spin{
+from{transform:rotateY(0deg);}
+to{transform:rotateY(360deg);}
+}
+
+/* Buttons */
+button{
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+margin:20px;
+}
+#yes{background:#ffd700;color:black;position:relative;}
+#no{background:#87cefa;color:black;position:absolute;}
+
+/* Speech Bubble */
+.bubble{
+position:absolute;
+top:-55px;
+left:50%;
+transform:translateX(-50%);
+background:white;
+color:black;
+padding:8px 14px;
+border-radius:20px;
+font-size:14px;
+display:none;
+}
+
+/* Final Screen */
+#finalScreen{
+display:none;
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:black;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+.bigHeart{
+font-size:160px;
+animation:explode 2s forwards;
+}
+@keyframes explode{
+0%{transform:scale(1);}
+50%{transform:scale(1.7);}
+100%{transform:scale(0);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="hero">
+<h1>For <span>Taslyn Leigh Naidoo</span> 💛</h1>
+<h2>Will you be my next 6 months till 2925 and back in 10?</h2>
+<div id="countdown"></div>
+</div>
+
+<div class="carousel-container">
+<div class="carousel" id="carousel"></div>
+</div>
+
+<div style="position:relative;height:200px;">
+<div class="bubble" id="bubble"></div>
+<button id="yes">YES 💛</button>
+<button id="no">NO 💙</button>
+</div>
+
+<div id="finalScreen">
+<div class="bigHeart">💛</div>
+<h1>You're stuck with me forever 😌</h1>
+</div>
+
+<script>
+
+/* Floating hearts */
+document.addEventListener("mousemove",e=>{
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerText=Math.random()>0.5?"💛":"💙";
+heart.style.left=e.pageX+"px";
+heart.style.top=e.pageY+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),2000);
+});
+
+/* Load Photos */
+const images=["photos/1.jpg","photos/2.jpg","photos/3.jpg","photos/4.jpg","photos/5.jpg","photos/6.jpg","photos/7.jpg"];
+const carousel=document.getElementById("carousel");
+const angle=360/images.length;
+
+images.forEach((src,i)=>{
+const img=document.createElement("img");
+img.src=src;
+img.style.transform=`rotateY(${i*angle}deg) translateZ(400px)`;
+carousel.appendChild(img);
+});
+
+/* No Button Moves */
+const noBtn=document.getElementById("no");
+noBtn.addEventListener("mouseover",()=>{
+noBtn.style.top=Math.random()*300+"px";
+noBtn.style.left=Math.random()*window.innerWidth+"px";
+});
+
+/* Speech Bubble */
+const bubble=document.getElementById("bubble");
+const phrases=[
+"Hey 👀",
+"Oi I'm here 😏",
+"Too slow 😂",
+"You're stuck with me loser 💛"
+];
+noBtn.addEventListener("mouseover",()=>{
+bubble.innerText=phrases[Math.floor(Math.random()*phrases.length)];
+bubble.style.display="block";
+setTimeout(()=>bubble.style.display="none",1500);
+});
+
+/* Yes Button */
+document.getElementById("yes").onclick=()=>{
+document.getElementById("finalScreen").style.display="flex";
+};
+
+/* Countdown */
+const target=new Date("Jan 1, 2925 00:00:00").getTime();
+setInterval(()=>{
+const now=new Date().getTime();
+const diff=target-now;
+const years=Math.floor(diff/(1000*60*60*24*365));
+document.getElementById("countdown").innerText=
+years+" Years Until 2925 💛";
+},1000);
+
+</script>
+</body>
+</html>
